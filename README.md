@@ -1,8 +1,8 @@
-# [full stack Vite image optimizer for everyone with damalis repository](https://github.com/damalis/full-stack-vite-for-everyone-with-damalis-repository)
+# [full stack vite for everyone with damalis repository](https://github.com/damalis/full-stack-vite-for-everyone-with-damalis-repository)
 
 If You want to customized theme a Wordpress with Vite at short time;
 
-#### Full stack Node.js image optimizer:
+#### Full stack Vite WordPress:
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)](https://vite.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white)](https://vite.dev/)
 [![Damalis GitHub Repositories](https://img.shields.io/badge/Damalis-Repositories-181717?style=flat&logo=github)](https://github.com/damalis?tab=repositories)
