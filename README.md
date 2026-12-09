@@ -13,6 +13,7 @@ download with
 
 ```
 git clone <wordpress damalis repository>
+mkdir <the wordpress damalis repository folder>/wordpress/theme
 cd <the wordpress damalis repository folder>/wordpress/theme
 git clone https://github.com/damalis/Vite-Starter-Theme .
 ```
