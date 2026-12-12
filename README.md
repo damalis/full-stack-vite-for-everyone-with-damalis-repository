@@ -50,3 +50,5 @@ then
 chmod +x install.sh
 LC_ALL=C.UTF-8 ./install.sh # LC_ALL=C.UTF-8 if not os language english
 ```
+
+and Activate the theme from the WordPress admin panel.
