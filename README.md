@@ -13,9 +13,7 @@ download with
 
 ```
 git clone <wordpress damalis repository>
-mkdir <the wordpress damalis repository folder>/wordpress/theme
-cd <the wordpress damalis repository folder>/wordpress/theme
-git clone https://github.com/damalis/Vite-Starter-Theme .
+git clone https://github.com/damalis/Vite-Starter-Theme.git ./vite/.
 ```
 
 add the below code snippets in "docker-compose.yml" file.
@@ -28,20 +26,27 @@ add the below code snippets in "docker-compose.yml" file.
         container_name: vite
         networks:
             - backend
-        working_dir: ${WEBSERVER_DOC_ROOT}/theme
+        working_dir: ${WEBSERVER_DOC_ROOT}/wp-content/themes/Vite-Starter-Theme
         volumes:
+            - 'html:${WEBSERVER_DOC_ROOT}'
             - type: bind
               source: ./vite
-              target: ${WEBSERVER_DOC_ROOT}/theme
-            - 'html:${WEBSERVER_DOC_ROOT}'
+              target: '/tmp/vite'
         hostname: vite
         restart: unless-stopped
         ports:
             - '5173:5173'
         environment:
-            NODE_ENV: 'production'
             TZ: '${LOCAL_TIMEZONE}'
         labels:
             - 'docker-volume-backup.stop-during-backup=true'
-        command: bash -c "apt-get update && apt-get upgrade -y && npm install && composer install && npm run setup && npm run build"
+        command: bash -c "apt-get update && apt-get upgrade -y && apt-get install -y php-simplexml composer && npm install && composer install && cp -a /tmp/vite/. ${WEBSERVER_DOC_ROOT}/wp-content/themes/Vite-Starter-Theme/ && && chown -R www-data:www-data ${WEBSERVER_DOC_ROOT}/wp-content/themes/Vite-Starter-Theme/ && npm run setup && npm run build && tail -f /dev/null && docker-entrypoint.sh node"
+
+```
+
+then
+
+```
+chmod +x install.sh
+LC_ALL=C.UTF-8 ./install.sh # LC_ALL=C.UTF-8 if not os language english
 ```
