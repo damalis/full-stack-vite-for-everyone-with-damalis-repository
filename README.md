@@ -42,7 +42,7 @@ add the below code snippets in "docker-compose.yml" file.
             TZ: '${LOCAL_TIMEZONE}'
         labels:
             - 'docker-volume-backup.stop-during-backup=true'
-        command: bash -c "apt-get update && apt-get upgrade -y && apt-get install -y php-simplexml composer && npm install && composer install && cp -a /tmp/vite/. ${WEBSERVER_DOC_ROOT}/wp-content/themes/Vite-Starter-Theme/ && && chown -R www-data:www-data ${WEBSERVER_DOC_ROOT}/wp-content/themes/Vite-Starter-Theme/ && npm run setup && npm run build && tail -f /dev/null && docker-entrypoint.sh node"
+        command: bash -c "apt-get update && apt-get upgrade -y && apt-get install -y php-simplexml composer && npm install && composer install && cp -a /tmp/vite/. ${WEBSERVER_DOC_ROOT}/wp-content/themes/Vite-Starter-Theme/ && chown -R www-data:www-data ${WEBSERVER_DOC_ROOT}/wp-content/themes/Vite-Starter-Theme/ && npm run setup && npm run build && tail -f /dev/null && docker-entrypoint.sh node"
 
 ```
 
